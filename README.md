@@ -1,5 +1,7 @@
 # viva-compucell3d-studies
 
+[![read-only workbench](https://img.shields.io/badge/read--only_workbench-live-2ea44f)](https://vivarium-collective.github.io/viva-compucell3d-studies/workbench/)
+
 Studies and investigations built on [viva-compucell3d](https://github.com/vivarium-collective/viva-compucell3d)
 (the [CompuCell3D](https://compucell3d.org) cellular-Potts engine). The simulator is
 the standalone **engine-provider** package `pbg_compucell3d`, which lives in the
