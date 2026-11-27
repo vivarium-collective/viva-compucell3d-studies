@@ -77,8 +77,15 @@ jobs:
       - name: Set up Python
         run: uv python install 3.12.9
 
-      - name: Install dependencies (incl. vivarium-workbench)
-        run: uv sync --extra dev || uv sync
+      - name: Install dependencies (workbench only)
+        # Render-only: the dashboard does not run the sims (some arent pip-buildable in CI).
+        run: |
+          uv venv
+          uv pip install \
+            "vivarium-workbench @ git+https://github.com/vivarium-collective/vivarium-workbench.git@main" \
+            "viva-superpowers @ git+https://github.com/vivarium-collective/viva-superpowers.git@main" \
+            "viva-discovery-engine @ git+https://github.com/vivarium-collective/viva-discovery-engine.git@main" \
+            pyyaml
 
       - name: Ensure the publish CLI is present (latest dashboard main)
         # uv.lock may pin a vivarium-workbench commit predating the publish CLI;
