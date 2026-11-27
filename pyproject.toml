@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "viva-compucell3d-studies"
+version = "0.1.0"
+description = "Studies and investigations built on viva-compucell3d (the CompuCell3D cellular-Potts engine). The simulator is the pinned viva-compucell3d package; each study records the pin under `simulator:` for reproducibility."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Vivarium Collective" }]
+keywords = ["compucell3d", "cellular-potts-model", "cpm", "process-bigraph", "vivarium"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    # The CompuCell3D engine-provider, pinned by released version for
+    # reproducibility (every study.yaml also records the pin under `simulator:`).
+    # Provides the `pbg_compucell3d` package, so this workspace's study
+    # `composite:` dotted paths (pbg_compucell3d.composites.*) resolve from the
+    # installed pin. The native CompuCell3D engine (`cc3d`) is a conda package,
+    # NOT a pip dependency — install it separately to RUN the studies (see README).
+    "viva-compucell3d",        # git tag 0.1.0 (see [tool.uv.sources])
+    # Workbench + discovery-engine: read-only dashboards + run-earned grading.
+    "vivarium-workbench",
+    "viva-discovery-engine",
+    # Visualization decorator imported by pbg_compucell3d.
+    "viva-superpowers",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/vivarium-collective/viva-compucell3d-studies"
+Issues = "https://github.com/vivarium-collective/viva-compucell3d-studies/issues"
+
+# Metadata-only wheel: this repo is the studies workspace and ships no importable
+# package of its own — the `pbg_compucell3d` package (with its composite specs)
+# lives in viva-compucell3d, installed from the pin below.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+# This workspace is pure-uv, so `[tool.uv.sources]` git pins apply (the engine
+# package's own pixi env is only needed to RUN cc3d; the Python side installs via
+# uv). viva-compucell3d is pinned to a released git tag; the ecosystem framework
+# packages resolve from git main.
+[tool.uv.sources]
+viva-compucell3d = { git = "https://github.com/vivarium-collective/viva-compucell3d.git", tag = "0.1.0" }
+vivarium-workbench = { git = "https://github.com/vivarium-collective/vivarium-workbench.git", branch = "main" }
+viva-discovery-engine = { git = "https://github.com/vivarium-collective/discovery-engine.git", branch = "main" }
+viva-superpowers = { git = "https://github.com/vivarium-collective/viva-superpowers.git", branch = "main" }
+
+[tool.uv]
+override-dependencies = [
+    "viva-discovery-engine @ git+https://github.com/vivarium-collective/discovery-engine.git@main",
+]
