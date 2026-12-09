@@ -1,6 +1,6 @@
 # viva-compucell3d-studies
 
-[![read-only workbench](https://img.shields.io/badge/read--only_workbench-live-2ea44f)](https://vivarium-collective.github.io/viva-compucell3d-studies/workbench/)
+[![read-only workbench](https://img.shields.io/badge/read--only_workbench-live-2ea44f)](https://vivaworkbench.org/app/?data=https%3A%2F%2Fvivarium-collective.github.io%2Fviva-compucell3d-studies%2Fworkbench)
 
 Studies and investigations built on [viva-compucell3d](https://github.com/vivarium-collective/viva-compucell3d)
 (the [CompuCell3D](https://compucell3d.org) cellular-Potts engine). The simulator is
