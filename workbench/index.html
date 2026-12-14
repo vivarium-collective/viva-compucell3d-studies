@@ -43,7 +43,7 @@
     } catch (e) { /* private mode / no URL support — falls back to default workspace */ }
   })();
 </script>
-<script src="/viva-compucell3d-studies/workbench/assets/session.js"></script>
+<script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/viva-compucell3d-studies/workbench/assets/";var F=["session.js", "data-source.js", "backend-features.js", "render-helpers.js", "toast.js", "plugins-market.js", "confirm-modal.js", "col-resize.js", "sim-table.js", "progress-track.js", "investigation-switcher.js", "branch-source.js", "session-status.js", "workspace-picker.js", "about-pop.js", "viv-context.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 // Per-workspace branding (rail logo, title, brand text) is resolved
 // server-side at GET / and is NOT re-applied by any client script. The
@@ -2894,7 +2894,7 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
      local-server mode (default) fetches from the same-origin /api/* endpoints.
      Hosted mode (sub-projects #2/#3) will set a different config here. -->
 
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-compucell3d-studies", basePath: "/viva-compucell3d-studies/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-compucell3d-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-compucell3d-studies", "repo_url": "https://github.com/vivarium-collective/viva-compucell3d-studies", "commit": "dc5c9ee43ce503e34cb210a55275d216cf8858aa", "commit_url": "https://github.com/vivarium-collective/viva-compucell3d-studies/commit/dc5c9ee43ce503e34cb210a55275d216cf8858aa", "branch": "main", "generated_at": "2026-12-13 03:45 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-compucell3d-studies", basePath: "/viva-compucell3d-studies/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-compucell3d-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-compucell3d-studies", "repo_url": "https://github.com/vivarium-collective/viva-compucell3d-studies", "commit": "07b17961dc2e5b52ad7712fe0da8f30e012a6a20", "commit_url": "https://github.com/vivarium-collective/viva-compucell3d-studies/commit/07b17961dc2e5b52ad7712fe0da8f30e012a6a20", "branch": "main", "lockfile": "uv.lock@d543ebc5974c", "generated_at": "2026-12-14 03:08 UTC"} };</script>
 
 <!-- Derive the global URL prefix from the (possibly publish-injected) config.
      Many renderers prefix workspace-root-absolute links (/studies/, /api/)
@@ -2905,12 +2905,6 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
      SEPARATE tag after the config line publish.py rewrites, so it always reads
      the injected basePath. -->
 <script>window.__BASE_PATH__ = (window.__DASH_CONFIG__ && window.__DASH_CONFIG__.basePath) || "";</script>
-<script src="/viva-compucell3d-studies/workbench/assets/data-source.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/backend-features.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/render-helpers.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/toast.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/plugins-market.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/confirm-modal.js"></script>
 <script src="/viva-compucell3d-studies/workbench/assets/server-reload.js" onerror="/* reload watcher unavailable */"></script>
 <script src="/viva-compucell3d-studies/workbench/assets/client.js" onerror="/* live mode unavailable */"></script>
 <!-- recent-runs.js: live "Recent runs" panel on the workspace-home view, fed by
@@ -2919,7 +2913,6 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
 <script src="/viva-compucell3d-studies/workbench/assets/recent-runs.js" onerror="/* recent-runs panel unavailable */"></script>
 <script src="/viva-compucell3d-studies/workbench/assets/aig-graph.js" onerror="/* aig-graph unavailable */"></script>
 <script src="/viva-compucell3d-studies/workbench/assets/audit.js" onerror="/* audit view unavailable */"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/col-resize.js"></script>
 <!-- chat-core.js provides the shared dock math (VivChatCore); panel-dock.js the shared
      dockable-panel engine (VivPanelDock). Both must load BEFORE process-code.js and
      chat.js, which build their panels on them. -->
@@ -2927,8 +2920,6 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
 <script src="/viva-compucell3d-studies/workbench/assets/panel-dock.js" onerror="/* dockable panels unavailable */"></script>
 <script src="/viva-compucell3d-studies/workbench/assets/process-code.js" onerror="/* process-code panel unavailable */"></script>
 <script src="/viva-compucell3d-studies/workbench/assets/perfetto-open.js" onerror="/* trace action unavailable */"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/sim-table.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/progress-track.js"></script>
 <!-- composite-card.js: the shared composite-card renderer (extracted from
      walkthrough.js, study-spine-reorg Task 6) — MUST load before
      walkthrough.js, which now calls these functions as globals rather than
@@ -2976,14 +2967,8 @@ Nothing on <code id="pr-base-display-2">main</code> changes until someone presse
      it used to drive has been repurposed into the investigation switcher
      (investigation-switcher.js). The /api/workspaces endpoints remain available
      for CLI tooling. -->
-<script src="/viva-compucell3d-studies/workbench/assets/investigation-switcher.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/branch-source.js"></script>
 <!-- Encode this tab's workspace materialization state in the favicon + title
      (session-per-tab): ready / ⏳ preparing / ⚠️ failed. -->
-<script src="/viva-compucell3d-studies/workbench/assets/session-status.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/workspace-picker.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/about-pop.js"></script>
-<script src="/viva-compucell3d-studies/workbench/assets/viv-context.js"></script>
 <!-- Plugin loader: registers enabled plugins' panels/assets from /api/plugins/manifest. Generic; never edited per-plugin. -->
 <script src="/viva-compucell3d-studies/workbench/assets/plugin-loader.js" onerror="/* plugins unavailable */"></script>
 <!-- Rail customize: per-workspace show/hide/reorder of rail entries + EXTENSIONS
@@ -3076,6 +3061,7 @@ window.__VIVA_FB_CONFIG__ = (function () {
 </script>
 <script src="/viva-compucell3d-studies/workbench/assets/study-feedback.js" onerror="/* inline feedback unavailable */"></script>
 <script src="/viva-compucell3d-studies/workbench/assets/inline-edit.js" onerror="/* inline edit unavailable */"></script>
+<script src="/viva-compucell3d-studies/workbench/assets/capability-dock.js" onerror="/* capability dock unavailable */"></script>
 <script>
 // Initialize drop zones once walkthrough.js is loaded.
 document.addEventListener("DOMContentLoaded", function() {
