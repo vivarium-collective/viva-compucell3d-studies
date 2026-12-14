@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study: cell-sorting</title>
-<link rel="stylesheet" href="/viva-compucell3d-studies/workbench/assets/style.css">
-<link rel="stylesheet" href="/viva-compucell3d-studies/workbench/assets/progress-track.css">
-<link rel="stylesheet" href="/viva-compucell3d-studies/workbench/assets/responsive.css">
+<title>Study: spheroid-invasion</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/progress-track.css">
+<link rel="stylesheet" href="/assets/responsive.css">
 <!-- Inherit the workbench light/dark theme (this page loads in an iframe;
      same-origin, so it shares the parent's localStorage 'viv.theme'; the
      'storage' event, which the browser fires here when the parent toggles,
@@ -26,20 +26,20 @@
     <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
             aria-label="Back to all studies"
             style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
-    <span id="study-axis-markers" data-slug="cell-sorting" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
+    <span id="study-axis-markers" data-slug="spheroid-invasion" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
       <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Shortcuts — open in the browser or download (report, notebook, figures)">Shortcuts ▾</button>
       <div id="study-export-menu" role="menu" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);z-index:70;min-width:190px;padding:4px">
         <div class="study-export-sec">Report</div>
-        <button type="button" id="study-report-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportOpen(event, 'cell-sorting')">Open in browser</button>
-        <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 'cell-sorting')">Download HTML</button>
+        <button type="button" id="study-report-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportOpen(event, 'spheroid-invasion')">Open in browser</button>
+        <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 'spheroid-invasion')">Download HTML</button>
         <div class="study-export-sec">Notebook</div>
-        <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 'cell-sorting')">Open in browser</button>
-        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'cell-sorting', 'cpm-demonstrations')">Download .ipynb</button>
+        <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 'spheroid-invasion')">Open in browser</button>
+        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'spheroid-invasion', 'cpm-demonstrations')">Download .ipynb</button>
         <div class="study-export-sec">Figures</div>
-        <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 'cell-sorting')">Open in browser</button>
-        <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'cell-sorting')">Download (zip)</button>
+        <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 'spheroid-invasion')">Open in browser</button>
+        <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'spheroid-invasion')">Download (zip)</button>
       </div>
     </span>
     
@@ -53,20 +53,17 @@
     </span>
   </div>
   <h1 class="study-title" style="margin:0">
-    <span class="study-name" id="study-name" data-slug="cell-sorting" data-study-kind="computational" title="cell-sorting" data-edit-kind="study" data-edit-field="title" data-edit-value="Differential-adhesion cell sorting" data-edit-label="Title">Differential-adhesion cell sorting</span>
+    <span class="study-name" id="study-name" data-slug="spheroid-invasion" data-study-kind="computational" title="spheroid-invasion" data-edit-kind="study" data-edit-field="title" data-edit-value="Tumor spheroid invasion" data-edit-label="Title">Tumor spheroid invasion</span>
   </h1>
-  <p id="study-question-headline" class="study-question-headline q-collapsed" title="Given two cell types with unequal contact energies, does the wrapped CompuCell3D
-engine reorganise an initially mixed blob so that like cells associate — the
-Steinberg differential-adhesion effect — driven entirely through the Process&#39;s
-typed config?
-" data-edit-kind="study" data-edit-field="question" data-edit-value="Given two cell types with unequal contact energies, does the wrapped CompuCell3D
-engine reorganise an initially mixed blob so that like cells associate — the
-Steinberg differential-adhesion effect — driven entirely through the Process&#39;s
-typed config?
-" data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">Given two cell types with unequal contact energies, does the wrapped CompuCell3D
-engine reorganise an initially mixed blob so that like cells associate — the
-Steinberg differential-adhesion effect — driven entirely through the Process&#39;s
-typed config?
+  <p id="study-question-headline" class="study-question-headline q-collapsed" title="Can the wrapper reproduce an invasive-growth morphology in CompuCell3D — a
+proliferating core that expands with a rough, fingering front rather than a smooth
+disc — driven through the Process config?
+" data-edit-kind="study" data-edit-field="question" data-edit-value="Can the wrapper reproduce an invasive-growth morphology in CompuCell3D — a
+proliferating core that expands with a rough, fingering front rather than a smooth
+disc — driven through the Process config?
+" data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">Can the wrapper reproduce an invasive-growth morphology in CompuCell3D — a
+proliferating core that expands with a rough, fingering front rather than a smooth
+disc — driven through the Process config?
 </span></p>
 </header>
 <script>
@@ -123,7 +120,7 @@ window._toggleStudyQuestion = function (ev) {
 <div class="composite-lint-banner" role="alert"
      style="margin:8px 0 14px 0;padding:10px 14px;background:#fffbeb;border:1px solid #f59e0b;border-left-width:5px;border-radius:6px;color:#92400e;font-size:0.9em">
   
-  <div>⚠ composite not found in registry: <code>pbg_compucell3d.composites.cell-sorting-demo</code></div>
+  <div>⚠ composite not found in registry: <code>pbg_compucell3d.composites.spheroid-invasion-demo</code></div>
   
   <div style="margin-top:4px;font-size:0.86em;color:#a16207">
     This study references a composite that doesn't resolve — it may not declare a
@@ -641,12 +638,14 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="The wrapper drives genuine differential-adhesion sorting: the 45-cell population
-(16 type-A, 29 type-B) is conserved while the mean cell surface rises from 22.3 to
-28.0 px over 3000 MCS as cells reorganise and like-cell boundaries consolidate.
-" data-edit-multiline data-edit-label="Claim">The wrapper drives genuine differential-adhesion sorting: the 45-cell population
-(16 type-A, 29 type-B) is conserved while the mean cell surface rises from 22.3 to
-28.0 px over 3000 MCS as cells reorganise and like-cell boundaries consolidate.
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="The wrapper reproduces an invasive-growth morphology on the real engine: the
+population expands from 25 to 675 cells over 4000 MCS while mean cell surface rises
+from 22.3 to 44.1 px — a near-doubling that signals the rough, extended invasive
+front rather than a smooth compact disc.
+" data-edit-multiline data-edit-label="Claim">The wrapper reproduces an invasive-growth morphology on the real engine: the
+population expands from 25 to 675 cells over 4000 MCS while mean cell surface rises
+from 22.3 to 44.1 px — a near-doubling that signals the rough, extended invasive
+front rather than a smooth compact disc.
 </p>
       
     </div>
@@ -655,21 +654,19 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Background</h2>
       <div class="ctr-meta">
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Question</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="question" data-edit-value="Given two cell types with unequal contact energies, does the wrapped CompuCell3D
-engine reorganise an initially mixed blob so that like cells associate — the
-Steinberg differential-adhesion effect — driven entirely through the Process&#39;s
-typed config?
-" data-edit-multiline data-edit-label="Question">Given two cell types with unequal contact energies, does the wrapped CompuCell3D
-engine reorganise an initially mixed blob so that like cells associate — the
-Steinberg differential-adhesion effect — driven entirely through the Process&#39;s
-typed config?
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Question</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="question" data-edit-value="Can the wrapper reproduce an invasive-growth morphology in CompuCell3D — a
+proliferating core that expands with a rough, fingering front rather than a smooth
+disc — driven through the Process config?
+" data-edit-multiline data-edit-label="Question">Can the wrapper reproduce an invasive-growth morphology in CompuCell3D — a
+proliferating core that expands with a rough, fingering front rather than a smooth
+disc — driven through the Process config?
 </span></div>
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Hypothesis</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="hypothesis" data-edit-value="With type-A homotypic adhesion strong (low contact energy) and type-B weaker,
-minimising interfacial energy drives the two populations to segregate while the
-total cell count is conserved.
-" data-edit-multiline data-edit-label="Hypothesis">With type-A homotypic adhesion strong (low contact energy) and type-B weaker,
-minimising interfacial energy drives the two populations to segregate while the
-total cell count is conserved.
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Hypothesis</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="hypothesis" data-edit-value="A proliferating cell population with adhesion and surface parameters that favour an
+extended interface expands as an invasive front: cell count grows and mean cell
+surface rises faster than for compact growth, reflecting a rougher boundary.
+" data-edit-multiline data-edit-label="Hypothesis">A proliferating cell population with adhesion and surface parameters that favour an
+extended interface expands as an invasive front: cell count grows and mean cell
+surface rises faster than for compact growth, reflecting a rougher boundary.
 </span></div>
       </div>
     </div>
@@ -677,15 +674,13 @@ total cell count is conserved.
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Model &amp; approach</h2>
-      <p class="ctr-text" data-edit-kind="study" data-edit-field="objective" data-edit-value="Initialise a mixed two-type blob on an 80x80 lattice, advance the real engine for
-3000 Monte-Carlo steps through `CompuCell3DProcess`, and read cell counts and
-morphometry back through the wrapper&#39;s output ports.
-" data-edit-multiline data-edit-label="Objective">Initialise a mixed two-type blob on an 80x80 lattice, advance the real engine for
-3000 Monte-Carlo steps through `CompuCell3DProcess`, and read cell counts and
-morphometry back through the wrapper&#39;s output ports.
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="objective" data-edit-value="Seed 25 cells on a 150x150 lattice, advance 4000 Monte-Carlo steps through
+`CompuCell3DProcess`, and track population and mean surface through the output ports.
+" data-edit-multiline data-edit-label="Objective">Seed 25 cells on a 150x150 lattice, advance 4000 Monte-Carlo steps through
+`CompuCell3DProcess`, and track population and mean surface through the output ports.
 </p>
       <div class="ctr-meta">
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Model</span> <code>sorting</code><a class="ov-tablink" href="#" onclick="_setStudyTab('compose');return false;">model →</a></div>
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Model</span> <code>invasion</code><a class="ov-tablink" href="#" onclick="_setStudyTab('compose');return false;">model →</a></div>
         
         <div class="ctr-meta-row"><span class="ctr-meta-k">Measures</span> <span class="ctr-meta-item">1 behavior test</span><a class="ov-tablink" href="#" onclick="_setStudyTab('audit');return false;">see Tests →</a></div>
         
@@ -718,7 +713,7 @@ morphometry back through the wrapper&#39;s output ports.
         </div>
         
         
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Caveat</span> <span class="ctr-meta-item">Sorting is shown qualitatively (animated scene) plus scalar morphometry; a quantitative segregation statistic (e.g. heterotypic boundary length) is a natural follow-up but is not computed here.</span></div>
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Caveat</span> <span class="ctr-meta-item">Surface growth is used as a proxy for front roughness; a dedicated invasion metric (e.g. radius-of-gyration or boundary fractal dimension) is a natural follow-up.</span></div>
         
       </div>
       
@@ -746,7 +741,7 @@ morphometry back through the wrapper&#39;s output ports.
     
     
     <div class="figure-card embed-viz-card">
-      <iframe src="/viva-compucell3d-studies/workbench/workspace/studies/cell-sorting/viz/scene.html"
+      <iframe src="/workspace/studies/spheroid-invasion/viz/scene.html"
               class="figure-media-frame figure-media-frame--embed"
               loading="lazy" title="Animated lattice scene"
               onload="window.__fitFigureFrame&&window.__fitFigureFrame(this)"
@@ -756,7 +751,7 @@ morphometry back through the wrapper&#39;s output ports.
         <span class="figure-source-chip">embed</span>
         <span class="figure-title">Animated lattice scene</span>
         
-        <a href="/viva-compucell3d-studies/workbench/workspace/studies/cell-sorting/viz/scene.html" target="_blank" class="figure-open-link">Open in new tab ↗</a>
+        <a href="/workspace/studies/spheroid-invasion/viz/scene.html" target="_blank" class="figure-open-link">Open in new tab ↗</a>
       </div>
     </div>
     
@@ -793,7 +788,7 @@ morphometry back through the wrapper&#39;s output ports.
   <div class="model-subpanel active" data-modelsubpanel="composition">
   
   
-  <div id="model-composite-cards" class="model-composite-cards" data-study="cell-sorting"
+  <div id="model-composite-cards" class="model-composite-cards" data-study="spheroid-invasion"
        data-study-config="">
     <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading composite card(s)…</span></div>
   </div>
@@ -814,28 +809,28 @@ morphometry back through the wrapper&#39;s output ports.
   <div class="overview-section" id="model-section">
     <h3>Runnable models <span class="muted" style="font-size:0.85em;font-weight:normal">— the composite(s) this study simulates</span></h3>
     
-    <div class="cond-block" data-model-composite="pbg_compucell3d.composites.cell-sorting-demo" data-model-overrides='{"dim_x": 80, "dim_y": 80, "total_mcs": 3000}'>
+    <div class="cond-block" data-model-composite="pbg_compucell3d.composites.spheroid-invasion-demo" data-model-overrides='{"dim_x": 150, "dim_y": 150, "total_mcs": 4000}'>
       <div class="cond-block-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <strong>sorting</strong>
+        <strong>invasion</strong>
         
-        <code style="font-size:0.82em;color:#374151;background:#f1f5f9;padding:1px 6px;border-radius:3px">pbg_compucell3d.composites.cell-sorting-demo</code>
+        <code style="font-size:0.82em;color:#374151;background:#f1f5f9;padding:1px 6px;border-radius:3px">pbg_compucell3d.composites.spheroid-invasion-demo</code>
         <button type="button" class="action-btn" style="font-size:0.8em"
-                onclick="_openCompositeLoom('pbg_compucell3d.composites.cell-sorting-demo')">🧬 explore &amp; run ↗</button>
+                onclick="_openCompositeLoom('pbg_compucell3d.composites.spheroid-invasion-demo')">🧬 explore &amp; run ↗</button>
         
       </div>
       
       <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
         
-        <select class="baseline-composite-input" data-baseline-name="sorting"
-                data-current="pbg_compucell3d.composites.cell-sorting-demo"
+        <select class="baseline-composite-input" data-baseline-name="invasion"
+                data-current="pbg_compucell3d.composites.spheroid-invasion-demo"
                 style="flex:1;min-width:200px;font-family:monospace;font-size:0.82em;padding:3px 6px">
-          <option value="pbg_compucell3d.composites.cell-sorting-demo" selected>pbg_compucell3d.composites.cell-sorting-demo</option>
+          <option value="pbg_compucell3d.composites.spheroid-invasion-demo" selected>pbg_compucell3d.composites.spheroid-invasion-demo</option>
           
         </select>
         <button type="button" class="action-btn baseline-composite-set" style="font-size:0.8em"
-                data-baseline-name="sorting">Set composite</button>
+                data-baseline-name="invasion">Set composite</button>
       </div>
-      <div class="baseline-composite-status muted" data-baseline-name="sorting" style="font-size:0.8em;margin-top:2px"></div>
+      <div class="baseline-composite-status muted" data-baseline-name="invasion" style="font-size:0.8em;margin-top:2px"></div>
       
       
       
@@ -881,7 +876,7 @@ morphometry back through the wrapper&#39;s output ports.
         <label class="msub-field">
           <span class="msub-lbl">Based on</span>
           <select name="base_composite" class="msub-input">
-            <option value="sorting">sorting</option>
+            <option value="invasion">invasion</option>
           </select>
           <span class="msub-hint">the baseline this variant perturbs</span>
         </label>
@@ -950,14 +945,14 @@ morphometry back through the wrapper&#39;s output ports.
 
   <div class="observables-section">
     
-    <div id="readouts-emitter" data-study="cell-sorting" style="margin:0 0 14px">
+    <div id="readouts-emitter" data-study="spheroid-invasion" style="margin:0 0 14px">
       <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading emitter…</span></div>
     </div>
 
     
     <div id="readouts-download" style="margin:0 0 12px 0"></div>
 
-    <div id="readouts-table" data-study="cell-sorting">
+    <div id="readouts-table" data-study="spheroid-invasion">
       <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading readouts from the composite emit plan…</span></div>
     </div>
 
@@ -1013,16 +1008,16 @@ morphometry back through the wrapper&#39;s output ports.
 
 <div class="overview-section" id="results-section">
   
-  <div id="results-summary" data-study="cell-sorting" style="margin:0 0 16px"></div>
+  <div id="results-summary" data-study="spheroid-invasion" style="margin:0 0 16px"></div>
 
   
-  <div id="gate-results-section" data-study="cell-sorting" style="margin:0 0 22px" hidden>
+  <div id="gate-results-section" data-study="spheroid-invasion" style="margin:0 0 22px" hidden>
     <h4>Gate results <span class="muted" style="font-size:0.8em;font-weight:normal">— each acceptance test's value, graded from run data</span></h4>
     <div id="gate-results"></div>
   </div>
 
   <h4>Latest run preview <span class="muted" style="font-size:0.8em;font-weight:normal">— downsampled sparkline + first/last/min/max per store</span></h4>
-  <div id="results-preview" data-study="cell-sorting">
+  <div id="results-preview" data-study="spheroid-invasion">
     <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading results preview…</span></div>
   </div>
 
@@ -1041,7 +1036,7 @@ morphometry back through the wrapper&#39;s output ports.
   
   <div class="overview-section" id="study-analyses-section">
     <h3>Analyses to run <span class="muted" style="font-size:0.85em;font-weight:normal">— which of the workspace's <code>ANALYSIS_REGISTRY</code> entries to compute on dispatch</span></h3>
-    <div id="study-analyses-list" data-study="cell-sorting">
+    <div id="study-analyses-list" data-study="spheroid-invasion">
       <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading analyses…</span></div>
     </div>
     <div style="margin-top:8px">
@@ -1057,9 +1052,9 @@ morphometry back through the wrapper&#39;s output ports.
   <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
     <span class="muted" style="margin-right:auto;font-weight:600">Analysis result files</span>
     <a id="data-download-all" class="btn-mini" style="display:none"
-       href="/api/study-analysis-zip?study=cell-sorting">Download all (.zip)</a>
+       href="/api/study-analysis-zip?study=spheroid-invasion">Download all (.zip)</a>
   </div>
-  <div id="data-files" data-study="cell-sorting">
+  <div id="data-files" data-study="spheroid-invasion">
     <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading result files…</span></div>
   </div>
 </div>
@@ -1072,10 +1067,10 @@ morphometry back through the wrapper&#39;s output ports.
 <section class="study-tab-panel" data-kind="audit" id="panel-audit" hidden>
 
   
-  <div id="audit-status-strip" data-slug="cell-sorting" style="margin:0 0 16px 0"></div>
+  <div id="audit-status-strip" data-slug="spheroid-invasion" style="margin:0 0 16px 0"></div>
 
   
-  <div id="audit-readiness" data-slug="cell-sorting" style="margin:0 0 18px 0">
+  <div id="audit-readiness" data-slug="spheroid-invasion" style="margin:0 0 18px 0">
     <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading readiness…</span></div>
   </div>
 
@@ -1121,10 +1116,10 @@ morphometry back through the wrapper&#39;s output ports.
     
     
     
-    <li class="expected-behavior-item" id="bt-Differential adhesion drives sorting on the real engine"
+    <li class="expected-behavior-item" id="bt-Invasive proliferation morphology on the real engine"
         data-test-kind="behavioral"
         
-        data-pytest-node="Differential adhesion drives sorting on the real engine"
+        data-pytest-node="Invasive proliferation morphology on the real engine"
         data-classification="demonstration"
         data-result="pending"
         style="margin: 0 0 10px 0; padding: 10px 12px; border-left: 4px solid #cbd5e1; background: #f8fafc; border-radius: 4px;">
@@ -1133,24 +1128,24 @@ morphometry back through the wrapper&#39;s output ports.
       <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
         <span class="bt-result" style="font-size: 0.75em; font-family: monospace; padding: 2px 8px; border-radius: 9999px; background: #f1f5f9; color: #475569">⏳ pending</span>
         <span class="classification-pill classification-demonstration">demonstration</span>
-        <strong style="font-size: 0.9em;">Differential adhesion drives sorting on the real engine</strong>
+        <strong style="font-size: 0.9em;">Invasive proliferation morphology on the real engine</strong>
         
         
-        <button type="button" class="action-btn study-behavior-test-del" data-name="Differential adhesion drives sorting on the real engine" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
+        <button type="button" class="action-btn study-behavior-test-del" data-name="Invasive proliferation morphology on the real engine" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
-      <div style="margin-top: 6px; font-size: 0.95em;">The two-type CPM composite runs on cc3d 4.6.0 through the single-Process wrapper,
-conserves the population, and produces the expected sorting morphology (committed
-animated scene + morphometry charts).
+      <div style="margin-top: 6px; font-size: 0.95em;">The invasion composite runs on cc3d 4.6.0 through the single-Process wrapper and
+produces a proliferating core with a rough, expanding front (committed animated
+scene + population/surface charts).
 </div>
       
       
       
       
       
-      <details class="study-bt-grading" data-test-name="Differential adhesion drives sorting on the real engine" style="margin-top:6px; font-size:0.82em">
+      <details class="study-bt-grading" data-test-name="Invasive proliferation morphology on the real engine" style="margin-top:6px; font-size:0.82em">
         <summary class="muted" style="cursor:pointer; color:#2563eb">＋ Set grading (measure / pass_if)</summary>
         <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
-              data-name="Differential adhesion drives sorting on the real engine"
+              data-name="Invasive proliferation morphology on the real engine"
               style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
           <label style="color:#475569">Measure
             <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
@@ -1397,7 +1392,7 @@ animated scene + morphometry charts).
       <h3 class="overview-label">Limitations</h3>
       <p class="muted" style="margin:0 0 6px 0;font-size:0.85em">What this study explicitly does NOT validate (prevents overclaim).</p>
       <ul style="margin:0 0 0 18px;padding:0;font-size:0.93em">
-        <li style="margin:2px 0">Sorting is shown qualitatively (animated scene) plus scalar morphometry; a quantitative segregation statistic (e.g. heterotypic boundary length) is a natural follow-up but is not computed here.</li>
+        <li style="margin:2px 0">Surface growth is used as a proxy for front roughness; a dedicated invasion metric (e.g. radius-of-gyration or boundary fractal dimension) is a natural follow-up.</li>
       </ul>
     </div>
     
@@ -1461,10 +1456,10 @@ animated scene + morphometry charts).
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-compucell3d-studies", basePath: "/viva-compucell3d-studies/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/viva-compucell3d-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-compucell3d-studies", "repo_url": "https://github.com/vivarium-collective/viva-compucell3d-studies", "commit": "07b17961dc2e5b52ad7712fe0da8f30e012a6a20", "commit_url": "https://github.com/vivarium-collective/viva-compucell3d-studies/commit/07b17961dc2e5b52ad7712fe0da8f30e012a6a20", "branch": "main", "lockfile": "uv.lock@31fc76c893a3", "generated_at": "2026-12-14 03:15 UTC"} };</script>
-<script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/viva-compucell3d-studies/workbench/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "loom-embed.js", "composite-card.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-compucell3d-studies", inputsDownloadBase: "https://github.com/vivarium-collective/viva-compucell3d-studies/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-compucell3d-studies", "repo_url": "https://github.com/vivarium-collective/viva-compucell3d-studies", "commit": "07b17961dc2e5b52ad7712fe0da8f30e012a6a20", "commit_url": "https://github.com/vivarium-collective/viva-compucell3d-studies/commit/07b17961dc2e5b52ad7712fe0da8f30e012a6a20", "branch": "main", "lockfile": "uv.lock@48baabf8cabb", "generated_at": "2026-12-14 19:14 UTC"} };</script>
+<script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "loom-embed.js", "composite-card.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
-window._studyName = "cell-sorting";
+window._studyName = "spheroid-invasion";
 window.__STUDY_INVESTIGATION__ = "cpm-demonstrations";  // owning investigation (feedback save routing)
 window._study = null;  // populated by _bootstrapStudy() in study-detail.js
 
